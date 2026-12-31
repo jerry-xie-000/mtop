@@ -76,12 +76,24 @@ mtop --color 256
 
 `--color auto` follows `COLORTERM`; the default is `true`.
 
-## Supported boards and graceful fallback
+## Target SoCs and graceful fallback
 
-Board profiles are included for RK3588, RK3576, RK3566/RK3568 and Allwinner
-A733/A527/T527. On other Linux systems `mtop` still provides generic CPU,
-memory, network, storage, sensor and task panels; accelerator cards report
-“not detected” when the kernel does not expose the relevant interface.
+`mtop` is designed primarily for Rockchip and Allwinner Linux boards. Built-in
+profiles cover:
+
+| SoC | CPU | GPU | NPU |
+| --- | --- | --- | --- |
+| Rockchip RK3588 | 4×A76 + 4×A55 | Mali-G610 MP4 | RKNPU, 6 TOPS, 3 cores |
+| Rockchip RK3576 | 4×A72 + 4×A53 | Mali-G52 MC3 | RKNPU, 6 TOPS, 2 cores |
+| Rockchip RK3566 / RK3568 | 4×A55 | Mali-G52 2EE | RKNPU, 0.8 TOPS, 1 core |
+| Allwinner A733 | 2×A76 + 6×A55 | IMG BXM-4-64 | VIP9000, 3 TOPS, 1 core |
+| Allwinner A527 / T527 | 8×A55 | Mali-G57 MC1 | VIP, 2 TOPS, 1 core |
+
+The panels use device-tree, cpufreq, devfreq, debugfs, MPP/VE and hwmon data
+where the vendor kernel exposes them. On other Linux systems, `mtop` still
+provides generic CPU, memory, network, storage, sensor and task panels;
+accelerator cards report “not detected” when the kernel does not expose the
+relevant interface.
 
 Root privileges may expose additional GPU/NPU load and hardware-block users
 because some counters and file-descriptor details are restricted by the kernel.

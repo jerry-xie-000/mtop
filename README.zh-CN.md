@@ -73,11 +73,22 @@ mtop --color 256
 
 `--color auto` 会跟随 `COLORTERM`；默认值为 `true`。
 
-## 支持的板卡与通用回退
+## 目标 SoC 与通用回退
 
-内置 RK3588、RK3576、RK3566/RK3568、Allwinner A733/A527/T527 配置。其他 Linux
-系统仍然可以使用通用 CPU、内存、网络、存储、传感器和进程面板；如果内核没有暴露
-加速器接口，GPU/NPU 卡片会显示“未检测到”。
+`mtop` 主要面向 Rockchip 和 Allwinner Linux 板卡，内置以下配置：
+
+| SoC | CPU | GPU | NPU |
+| --- | --- | --- | --- |
+| Rockchip RK3588 | 4×A76 + 4×A55 | Mali-G610 MP4 | RKNPU，6 TOPS，3 核心 |
+| Rockchip RK3576 | 4×A72 + 4×A53 | Mali-G52 MC3 | RKNPU，6 TOPS，2 核心 |
+| Rockchip RK3566 / RK3568 | 4×A55 | Mali-G52 2EE | RKNPU，0.8 TOPS，1 核心 |
+| Allwinner A733 | 2×A76 + 6×A55 | IMG BXM-4-64 | VIP9000，3 TOPS，1 核心 |
+| Allwinner A527 / T527 | 8×A55 | Mali-G57 MC1 | VIP，2 TOPS，1 核心 |
+
+面板会根据 vendor kernel 暴露的接口，读取 device-tree、cpufreq、devfreq、
+debugfs、MPP/VE 和 hwmon 数据。其他 Linux 系统仍然可以使用通用 CPU、内存、
+网络、存储、传感器和进程面板；如果内核没有暴露加速器接口，GPU/NPU 卡片会显示
+“未检测到”。
 
 部分 GPU/NPU 负载和硬件块使用信息需要 root 权限，因为 debugfs 和其他进程的
 fd 信息受内核权限限制。
