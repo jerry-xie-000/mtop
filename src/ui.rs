@@ -880,7 +880,7 @@ fn cpu_body(s: &Snapshot, width: usize, hist: &History) -> Vec<String> {
             let mut cell = format!(
                 "{} {} {}",
                 lab,
-                hbar(core.usage, 3.max(cw.saturating_sub(17 + fw))),
+                hbar(core.usage, 3.max(cw.saturating_sub(18 + fw))),
                 pad_left(&paint(load_color(core.usage), pct(core.usage)), 6)
             );
             if has_freq {
@@ -2529,5 +2529,27 @@ mod card_tests {
             last.style.fg,
             Some(Color::Rgb(border.r, border.g, border.b))
         );
+    }
+}
+
+#[cfg(test)]
+mod ghz_tests {
+    use super::*;
+    #[test]
+    fn ghz_value() {
+        println!("ghz={}", ghz(4_500_000));
+        assert_eq!(ghz(4_500_000), "4.50G");
+    }
+}
+
+#[cfg(test)]
+mod cpu_cell_tests {
+    use super::*;
+    #[test]
+    fn cpu_freq_cell() {
+        let _ = set_color_mode("true");
+        let cell = pad_left(&text(ghz(4_500_000)), 6);
+        println!("{cell:?}");
+        assert!(cell.contains('G'));
     }
 }
