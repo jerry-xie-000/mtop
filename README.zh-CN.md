@@ -7,6 +7,8 @@
 实现。它直接读取 `/proc`、`/sys`、debugfs 和设备树数据，实时展示 CPU、内存、
 GPU/NPU/devfreq、媒体引擎、网络、存储、传感器和任务信息，不需要后台服务。
 
+![mtop 仪表盘](docs/images/dashboard.png)
+
 ## 功能
 
 - btop 风格 TUI，支持 24-bit RGB 颜色和紧凑卡片布局

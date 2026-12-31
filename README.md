@@ -9,6 +9,8 @@ GPU/NPU/devfreq devices, media engines, network, storage, sensors, and tasks.
 It reads Linux interfaces directly—`/proc`, `/sys`, debugfs and device-tree—
 without a daemon.
 
+![mtop dashboard](docs/images/dashboard.png)
+
 ## Highlights
 
 - btop-style TUI with 24-bit RGB colors and compact card layout
